@@ -35,9 +35,6 @@
   "notify_threshold_secs": 10,
   "confirm_close": "when-busy",
   "bell": "visual",
-  "prompt_editor": false,
-  "tab_completion": false,
-  "history_search": true,
   "cursor_style": "block",
   "prompt_cursor_style": "follow",
   "macos_option_as_alt": false,
@@ -48,7 +45,6 @@
   "mouse_reporting": true,
   "mouse_zoom_modifier": "none",
   "clipboard_trim_trailing_spaces": true,
-  "copy_join_wrapped": false,
   "copy_on_select": true,
   "smart_select": true,
   "word_separators": ",│`|:\"' ()[]{}<>\t",
@@ -58,7 +54,5 @@
     "path": ""
   },
   "env": {},
-  "agent_commands": {},
-  "agent_launch": {},
   "per_pane_history": false
 }
