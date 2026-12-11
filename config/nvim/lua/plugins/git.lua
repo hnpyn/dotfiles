@@ -12,13 +12,6 @@ return {
     },
   },
   {
-    "refractalize/oil-git-status.nvim",
-    enabled = true,
-    dependencies = "stevearc/oil.nvim",
-    event = { "BufReadPre", "BufNewFile" },
-    opts = {},
-  },
-  {
     "muleyuck/conflux.nvim",
     event = "BufReadPost",
     opts = {
@@ -45,10 +38,23 @@ return {
           local file = vim.api.nvim_buf_get_name(0)
           local dir = (file ~= "" and vim.fn.fnamemodify(file, ":p:h")) or vim.fn.getcwd()
           local root = vim.fs.root(dir, { ".git" }) or dir
-          local prev = vim.fn.getcwd()
+          local buf = vim.api.nvim_get_current_buf()
+          local had_bcd = vim.fn.haslocaldir(-1, -1, buf) == 1
+          local prev = vim.fn.getcwd(-1, -1, buf)
           vim.cmd.bcd(vim.fn.fnameescape(root))
-          require("conflux.quickfix").quickfix()
-          vim.cmd.bcd(vim.fn.fnameescape(prev))
+          local ok, err = pcall(function()
+            require("conflux.quickfix").quickfix()
+          end)
+          vim.api.nvim_buf_call(buf, function()
+            if had_bcd then
+              vim.cmd.bcd(vim.fn.fnameescape(prev))
+            else
+              vim.cmd("bcd!")
+            end
+          end)
+          if not ok then
+            error(err, 0)
+          end
         end,
         desc = "Conflux: conflict quickfix (buffer repo)",
       },
