@@ -46,9 +46,9 @@ return {
           local dir = (file ~= "" and vim.fn.fnamemodify(file, ":p:h")) or vim.fn.getcwd()
           local root = vim.fs.root(dir, { ".git" }) or dir
           local prev = vim.fn.getcwd()
-          vim.cmd.lcd(vim.fn.fnameescape(root))
+          vim.cmd.bcd(vim.fn.fnameescape(root))
           require("conflux.quickfix").quickfix()
-          vim.cmd.lcd(vim.fn.fnameescape(prev))
+          vim.cmd.bcd(vim.fn.fnameescape(prev))
         end,
         desc = "Conflux: conflict quickfix (buffer repo)",
       },

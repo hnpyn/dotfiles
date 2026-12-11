@@ -51,3 +51,8 @@ if not has_clipboard_provider() then
     },
   }
 end
+
+-- session
+if #vim.api.nvim_list_uis() > 0 then
+  vim.cmd("silent detach!")
+end
